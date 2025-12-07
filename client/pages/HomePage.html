@@ -1,10 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Manajemen Keuangan | Home</title>
     <link rel="stylesheet" href="../styles/output.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
 
     <style>
       /* humberger sidebar from burger-generator.com */
@@ -76,11 +82,11 @@
       }
     </style>
   </head>
-  <body class="bg-primary-bg text-primary-text">
+  <body class="bg-primary-bg text-primary-text font-poppins cursor-default">
     <div class="flex">
       <!-- sidebar -->
       <aside
-        class="flex flex-col gap-48 justify-start py-12 items-center w-24 h-screen border-r border-white/20"
+        class="flex flex-col gap-48 justify-start py-12 items-center w-24 h-screen border-r border-b border-white/20"
       >
         <div class="flex">
           <button class="btn-menu" type="button">
@@ -116,38 +122,44 @@
         </div>
       </aside>
       <!-- main content -->
-      <main class="flex-1 flex flex-col py-24 px-12 gap-12">
-        <h1 class="text-4xl font-bold">Manajemen Keuangan</h1>
+      <main class="flex-1 flex flex-col py-24 px-12 gap-12 overflow-y-auto font-quicksand">
+        <h1 class="text-4xl font-bold font-poppins">Manajemen Keuangan</h1>
         <!-- main card -->
         <div
           class="grid grid-cols-2 gap-6 bg-card border-1 border-card-border shadow-primary p-4 rounded-xl"
         >
           <!-- income card -->
           <div
-            class="flex flex-col gap-4 p-4 bg-inner-card border-inner-card-border border-1 rounded-lg shadow-smooth"
+            class="flex flex-col gap-6 px-12 py-8 bg-inner-card border-inner-card-border border-1 rounded-lg shadow-smooth"
           >
-            <h1 class="font-semibold text-lg">Pemasukan</h1>
+            <h1 class="font-semibold text-2xl">Pemasukan</h1>
             <!-- fetch income from db -->
-            <div class="font-bold text-4xl text-income">Rp.xxx.xxx</div>
-            <p class="font-medium text-md text-muted-text">Bulan ini</p>
+            <div class="flex flex-col gap-8 ml-6">
+              <div class="font-bold text-6xl text-income">Rp.000.000</div>
+              <p class="font-medium text-md text-muted-text">Bulan ini</p>
+            </div>
           </div>
           <!-- expense card -->
           <div
-            class="flex flex-col gap-4 p-4 bg-inner-card border-inner-card-border border-1 rounded-lg shadow-smooth"
+            class="flex flex-col gap-6 px-12 py-8 bg-inner-card border-inner-card-border border-1 rounded-lg shadow-smooth"
           >
-            <h1 class="font-semibold text-lg">Pengeluaran</h1>
+            <h1 class="font-semibold text-2xl">Pengeluaran</h1>
             <!-- fetch income from db -->
-            <div class="font-bold text-4xl text-expense">Rp.xxx.xxx</div>
-            <p class="font-medium text-md text-muted-text">Bulan ini</p>
+            <div class="flex flex-col gap-8 ml-6">
+              <div class="font-bold text-6xl text-expense">Rp.000.000</div>
+              <p class="font-medium text-md text-muted-text">Bulan ini</p>
+            </div>
           </div>
           <!-- balance card -->
           <div
-            class="flex flex-col gap-4 p-4 bg-inner-card border-inner-card-border border-1 rounded-lg shadow-smooth"
+            class="flex flex-col gap-6 px-12 py-8 bg-inner-card border-inner-card-border border-1 rounded-lg shadow-smooth"
           >
-            <h1 class="font-semibold text-lg">Saldo</h1>
+            <h1 class="font-semibold text-2xl">Saldo</h1>
             <!-- fetch income from db -->
-            <div class="font-bold text-4xl text-balance">Rp.xxx.xxx</div>
-            <p class="font-medium text-md text-muted-text">Bulan ini</p>
+            <div class="flex flex-col gap-8 ml-6" v>
+              <div class="font-bold text-6xl text-balance">Rp.000.000</div>
+              <p class="font-medium text-md text-muted-text">Bulan ini</p>
+            </div>
           </div>
         </div>
       </main>
@@ -155,10 +167,7 @@
 
     <footer></footer>
 
-    <script
-      src="https://kit.fontawesome.com/14ba32b5f3.js"
-      crossorigin="anonymous"
-    ></script>
+    <script src="https://kit.fontawesome.com/14ba32b5f3.js" crossorigin="anonymous"></script>
     <script>
       var btnMenu = document.getElementsByClassName("btn-menu");
       var body = document.body;
