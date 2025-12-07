@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  /* main color */
+  --color-primary-bg: #0b1120;
+  --color-card: #1e293b;
+  --color-card-border: #334155;
+
+  /* inner card (card dalam card) */
+  --color-inner-card: #273244; /* sedikit lebih terang dari card */
+  --color-inner-card-border: #3b4a61;
+
+  /* hover card */
+  --color-hover-card: #2a384d; /* naik 2–3 tingkat dari card */
+
+  /* text color */
+  --color-primary-text: #f8fafc;
+  --color-muted-text: #94a3b8;
+
+  /* accent color */
+  --color-income: #34d399;
+  --color-expense: #f43f5e;
+  --color-balance: #a78bfa;
+  --color-primary-action: #22d3ee;
+
+  /* shadow (white-ish for dark mode) */
+  --shadow-primary: 0 4px 8px rgba(255, 255, 255, 0.06),
+    0 1px 3px rgba(255, 255, 255, 0.04);
+
+  --shadow-smooth: 0 2px 4px rgba(255, 255, 255, 0.04),
+    0 1px 2px rgba(255, 255, 255, 0.03);
+
+  --shadow-hover: 0 6px 14px rgba(255, 255, 255, 0.1),
+    0 3px 6px rgba(255, 255, 255, 0.06);
+}
