@@ -96,11 +96,11 @@
         </div>
         <div class="flex flex-col gap-12">
           <!-- modal | transaction -->
-          <a href="">
+          <button id="btnOpenModal">
             <i
               class="text-3xl fa-solid fa-plus hover:text-primary-text/60 transition duration-300 ease-out"
             ></i>
-          </a>
+          </button>
           <!-- home page -->
           <a href="./HomePage.html">
             <i
@@ -122,42 +122,42 @@
         </div>
       </aside>
       <!-- main content -->
-      <main class="flex-1 flex flex-col py-24 px-12 gap-12 overflow-y-auto font-quicksand">
+      <main class="flex-1 flex flex-col py-18 px-12 gap-12 overflow-y-auto font-quicksand">
         <h1 class="text-4xl font-bold font-poppins">Manajemen Keuangan</h1>
         <!-- main card -->
         <div
-          class="grid grid-cols-2 gap-6 bg-card border-1 border-card-border shadow-primary p-4 rounded-xl"
+          class="grid grid-cols-2 gap-6 bg-card border border-card-border shadow-primary p-4 rounded-xl"
         >
           <!-- income card -->
           <div
-            class="flex flex-col gap-6 px-12 py-8 bg-inner-card border-inner-card-border border-1 rounded-lg shadow-smooth"
+            class="flex flex-col gap-6 px-12 py-8 bg-inner-card border-inner-card-border border rounded-lg shadow-smooth"
           >
             <h1 class="font-semibold text-2xl">Pemasukan</h1>
             <!-- fetch income from db -->
             <div class="flex flex-col gap-8 ml-6">
-              <div class="font-bold text-6xl text-income">Rp.000.000</div>
+              <div class="font-bold text-5xl text-income">Rp.000.000</div>
               <p class="font-medium text-md text-muted-text">Bulan ini</p>
             </div>
           </div>
           <!-- expense card -->
           <div
-            class="flex flex-col gap-6 px-12 py-8 bg-inner-card border-inner-card-border border-1 rounded-lg shadow-smooth"
+            class="flex flex-col gap-6 px-12 py-8 bg-inner-card border-inner-card-border border rounded-lg shadow-smooth"
           >
             <h1 class="font-semibold text-2xl">Pengeluaran</h1>
             <!-- fetch income from db -->
             <div class="flex flex-col gap-8 ml-6">
-              <div class="font-bold text-6xl text-expense">Rp.000.000</div>
+              <div class="font-bold text-5xl text-expense">Rp.000.000</div>
               <p class="font-medium text-md text-muted-text">Bulan ini</p>
             </div>
           </div>
           <!-- balance card -->
           <div
-            class="flex flex-col gap-6 px-12 py-8 bg-inner-card border-inner-card-border border-1 rounded-lg shadow-smooth"
+            class="flex flex-col gap-6 px-12 py-8 bg-inner-card border-inner-card-border border rounded-lg shadow-smooth"
           >
             <h1 class="font-semibold text-2xl">Saldo</h1>
             <!-- fetch income from db -->
             <div class="flex flex-col gap-8 ml-6" v>
-              <div class="font-bold text-6xl text-balance">Rp.000.000</div>
+              <div class="font-bold text-5xl text-balance">Rp.000.000</div>
               <p class="font-medium text-md text-muted-text">Bulan ini</p>
             </div>
           </div>
@@ -168,13 +168,59 @@
     <footer></footer>
 
     <!-- modal popup push transaction -->
-    <div id="modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center">
-      <div>
-        <h1>Tambah Transaksi</h1>
+    <div id="modal" class="fixed inset-0 bg-black/50 flex items-center justify-center">
+      <div
+        class="flex flex-col justify-center gap-8 bg-card shadow-primary border border-card-border rounded-lg py-8 px-12 w-md"
+      >
+        <h1 class="text-lg font-bold text-center">Tambah Transaksi</h1>
+
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-col gap-2 text-sm">
+            <label for="">Jumlah</label>
+            <input
+              id="amount"
+              type="number"
+              placeholder="Masukkan jumlah uang..."
+              class="bg-inner-card py-2 px-6 rounded-lg"
+            />
+          </div>
+
+          <div class="flex flex-col gap-2 text-sm">
+            <label for="">Jenis</label>
+            <select name="type" id="type" type="text" class="bg-inner-card py-2 px-6 rounded-lg">
+              <option value="income">Pemasukan</option>
+              <option value="expense">Pengeluaran</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-2 text-sm">
+            <label for="">Kategori</label>
+            <select name="category" id="category" class="bg-inner-card py-2 px-6 rounded-lg">
+              <option value="Gaji">Gaji</option>
+              <option value="Bonus">Bonus</option>
+              <option value="Makanan">Makanan</option>
+              <option value="Transportasi">Transportasi</option>
+              <option value="Internet">Internet</option>
+              <option value=""></option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-2 text-sm">
+            <label for="">Catatan</label>
+            <input type="text" class="bg-inner-card py-2 px-6 rounded-lg h-24" />
+          </div>
+        </div>
+
+        <button onclick="addTransaction()" class="bg-primary-action py-2 px-4 rounded-full">
+          Simpan
+        </button>
       </div>
     </div>
 
+    <!-- font awesome script -->
     <script src="https://kit.fontawesome.com/14ba32b5f3.js" crossorigin="anonymous"></script>
+
+    <!-- humberger menu -->
     <script>
       var btnMenu = document.getElementsByClassName("btn-menu");
       var body = document.body;
@@ -182,6 +228,36 @@
         btnMenu[i].addEventListener("click", function () {
           body.classList.toggle("menu-open");
         });
+      }
+    </script>
+
+    <!-- add transaction modal -->
+    <script>
+      const modal = document.getElementById("modal");
+      const btnOpenModal = document.getElementById("btnOpenModal");
+
+      document.addEventListener("click", (e) => {
+        if (btnOpenModal.contains(e.target)) {
+          openModal();
+        }
+
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeModal();
+        }
+      });
+
+      function openModal() {
+        modal.classList.remove("hidden");
+      }
+
+      function closeModal() {
+        modal.classList.add("hidden");
       }
     </script>
   </body>
