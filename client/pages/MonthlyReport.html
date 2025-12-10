@@ -5,89 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Manajemen Keuangan | Laporan Keuangan</title>
     <link rel="stylesheet" href="../styles/output.css" />
-
-    <style>
-      /* humberger sidebar from burger-generator.com */
-      .btn-menu {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 28px;
-        padding-left: 0;
-        padding-right: 0;
-        border: none;
-        background-color: transparent;
-        color: inherit;
-        cursor: pointer;
-        transition: 0.3s ease;
-      }
-
-      .btn-menu:focus {
-        outline: none;
-      }
-
-      .btn-menu__text {
-        margin-left: 10px;
-        font-size: 1.125rem;
-        font-weight: 700;
-        line-height: 1;
-      }
-
-      .btn-menu__bars {
-        display: block;
-        position: relative;
-        width: 30px;
-        height: 4px;
-        background-color: /* ganti $primary */ #f8fafc;
-        transition: 0.3s;
-      }
-
-      .btn-menu__bars::before,
-      .btn-menu__bars::after {
-        content: "";
-        display: block;
-        position: absolute;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: /* ganti $primary */ #f8fafc;
-        transition: 0.3s;
-      }
-
-      .btn-menu__bars::before {
-        transform: translate(0, -12px);
-      }
-
-      .btn-menu__bars::after {
-        transform: translate(0, 12px);
-      }
-
-      /* kalau body atau parent punya class .menu-open */
-      .menu-open .btn-menu__bars {
-        background-color: transparent;
-      }
-
-      .menu-open .btn-menu__bars::before {
-        transform: rotate(45deg);
-      }
-
-      .menu-open .btn-menu__bars::after {
-        transform: rotate(-45deg);
-      }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-primary-bg text-primary-text">
+  <body class="bg-primary-bg text-primary-text cursor-default">
     <div class="flex">
       <!-- sidebar -->
       <aside
         class="flex flex-col gap-48 justify-start py-12 items-center w-24 h-screen border-r border-white/20"
       >
-        <div class="flex">
-          <button class="btn-menu" type="button">
-            <i class="btn-menu__bars" aria-hidden="true"></i>
-            <!-- <span class="visually-hidden">Menu</span> -->
-          </button>
-        </div>
         <div class="flex flex-col gap-12">
           <!-- modal | transaction -->
           <a href="">
@@ -116,8 +46,17 @@
         </div>
       </aside>
       <!-- main content -->
-      <main class="flex-1 flex flex-col py-24 px-12 gap-12">
-        <h1 class="text-4xl font-bold">Laporan History Keuangan</h1>
+      <main class="flex-1 h-screen flex flex-col py-18 px-12 gap-12 font-quicksand">
+        <h1 class="text-4xl font-bold font-poppins">Laporan History Keuangan</h1>
+        <!-- main card -->
+        <div
+          class="bg-card h-full w-full flex-1 border border-card-border shadow-primary flex flex-col items-center justify-center rounded-xl overflow-y-hidden"
+        >
+          <div class="h-full w-full opacity-50 flex flex-col items-center justify-center gap-6">
+            <i class="fa-solid fa-receipt text-4xl"></i>
+            <h1 class="text-2xl font-semibold">Histori laporan kosong</h1>
+          </div>
+        </div>
       </main>
     </div>
 
