@@ -5,76 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Manajemen Keuangan | Analisis Keuangan</title>
     <link rel="stylesheet" href="../styles/output.css" />
-
-    <style>
-      /* humberger sidebar from burger-generator.com */
-      .btn-menu {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 28px;
-        padding-left: 0;
-        padding-right: 0;
-        border: none;
-        background-color: transparent;
-        color: inherit;
-        cursor: pointer;
-        transition: 0.3s ease;
-      }
-
-      .btn-menu:focus {
-        outline: none;
-      }
-
-      .btn-menu__text {
-        margin-left: 10px;
-        font-size: 1.125rem;
-        font-weight: 700;
-        line-height: 1;
-      }
-
-      .btn-menu__bars {
-        display: block;
-        position: relative;
-        width: 30px;
-        height: 4px;
-        background-color: /* ganti $primary */ #f8fafc;
-        transition: 0.3s;
-      }
-
-      .btn-menu__bars::before,
-      .btn-menu__bars::after {
-        content: "";
-        display: block;
-        position: absolute;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: /* ganti $primary */ #f8fafc;
-        transition: 0.3s;
-      }
-
-      .btn-menu__bars::before {
-        transform: translate(0, -12px);
-      }
-
-      .btn-menu__bars::after {
-        transform: translate(0, 12px);
-      }
-
-      /* kalau body atau parent punya class .menu-open */
-      .menu-open .btn-menu__bars {
-        background-color: transparent;
-      }
-
-      .menu-open .btn-menu__bars::before {
-        transform: rotate(45deg);
-      }
-
-      .menu-open .btn-menu__bars::after {
-        transform: rotate(-45deg);
-      }
-    </style>
   </head>
   <body class="bg-primary-bg text-primary-text">
     <div class="flex">
@@ -82,19 +12,7 @@
       <aside
         class="flex flex-col gap-48 justify-start py-12 items-center w-24 h-screen border-r border-white/20"
       >
-        <div class="flex">
-          <button class="btn-menu" type="button">
-            <i class="btn-menu__bars" aria-hidden="true"></i>
-            <!-- <span class="visually-hidden">Menu</span> -->
-          </button>
-        </div>
         <div class="flex flex-col gap-12">
-          <!-- modal | transaction -->
-          <a href="">
-            <i
-              class="text-3xl fa-solid fa-plus hover:text-primary-text/60 transition duration-300 ease-out"
-            ></i>
-          </a>
           <!-- home page -->
           <a href="./HomePage.html">
             <i
@@ -113,6 +31,12 @@
               class="text-3xl fa-solid fa-chart-area hover:text-primary-text/60 transition duration-300 ease-out"
             ></i>
           </a>
+          <!-- modal | transaction -->
+          <button id="btnOpenModal">
+            <i
+              class="text-3xl fa-solid fa-plus hover:text-primary-text/60 transition duration-300 ease-out"
+            ></i>
+          </button>
         </div>
       </aside>
       <!-- main content -->

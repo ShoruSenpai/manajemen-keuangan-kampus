@@ -8,68 +8,148 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-primary-bg text-primary-text cursor-default">
-    <div class="flex">
-      <!-- sidebar -->
+
+  <body class="bg-primary-bg text-primary-text cursor-default font-poppins">
+    <!-- WRAPPER -->
+    <div class="flex flex-col sm:flex-row sm:h-screen">
+      <!-- SIDEBAR (BOTTOM DI HP, LEFT DI DESKTOP) -->
       <aside
-        class="flex flex-col gap-48 justify-start py-12 items-center w-24 h-screen border-r border-white/20"
+        class="fixed bg-primary-bg bottom-0 left-0 z-50 w-full h-16 flex flex-row justify-center items-center gap-12 border-t border-white/20 sm:static sm:w-24 sm:h-screen sm:flex-col sm:justify-start sm:py-12 sm:border-r sm:border-t-0"
       >
-        <div class="flex flex-col gap-12">
-          <!-- modal | transaction -->
-          <a href="">
-            <i
-              class="text-3xl fa-solid fa-plus hover:text-primary-text/60 transition duration-300 ease-out"
-            ></i>
-          </a>
-          <!-- home page -->
-          <a href="./HomePage.html">
-            <i
-              class="text-3xl fa-solid fa-house hover:text-primary-text/60 transition duration-300 ease-out"
-            ></i>
-          </a>
-          <!-- monthly report page -->
-          <a href="./MonthlyReport.html">
-            <i
-              class="text-3xl fa-solid fa-calendar hover:text-primary-text/60 transition duration-300 ease-out"
-            ></i>
-          </a>
-          <!-- analysist page -->
-          <a href="./ChartAnalysist.html">
-            <i
-              class="text-3xl fa-solid fa-chart-area hover:text-primary-text/60 transition duration-300 ease-out"
-            ></i>
-          </a>
-        </div>
+        <a href="./HomePage.html">
+          <i class="text-3xl fa-solid fa-house hover:text-primary-text/60 transition"></i>
+        </a>
+
+        <a href="./MonthlyReport.html">
+          <i class="text-3xl fa-solid fa-calendar hover:text-primary-text/60 transition"></i>
+        </a>
+
+        <a href="./ChartAnalysist.html">
+          <i class="text-3xl fa-solid fa-chart-area hover:text-primary-text/60 transition"></i>
+        </a>
+
+        <button id="btnOpenModal">
+          <i class="text-3xl fa-solid fa-plus hover:text-primary-text/60 transition"></i>
+        </button>
       </aside>
-      <!-- main content -->
-      <main class="flex-1 h-screen flex flex-col py-18 px-12 gap-12 font-quicksand">
-        <h1 class="text-4xl font-bold font-poppins">Laporan History Keuangan</h1>
-        <!-- main card -->
+
+      <!-- MAIN CONTENT -->
+      <main
+        class="flex-1 flex flex-col min-h-screen py-8 px-4 sm:px-6 gap-6 overflow-y-auto mb-24 order-1 sm:order-none"
+      >
+        <h1 class="text-xl sm:text-3xl font-bold">Riwayat Transaksi</h1>
+
+        <!-- LIST CONTAINER -->
         <div
-          class="bg-card h-full w-full flex-1 border border-card-border shadow-primary flex flex-col items-center justify-center rounded-xl overflow-y-hidden"
+          id="historyList"
+          class="history-container flex flex-col gap-3 bg-card overflow-y-auto rounded-2xl py-2 shadow-primary border border-card-border"
         >
-          <div class="h-full w-full opacity-50 flex flex-col items-center justify-center gap-6">
-            <i class="fa-solid fa-receipt text-4xl"></i>
-            <h1 class="text-2xl font-semibold">Histori laporan kosong</h1>
-          </div>
+          <!-- items from js -->
         </div>
       </main>
     </div>
 
+    <!-- FOOTER -->
     <footer></footer>
 
+    <!-- ICON SETUP -->
     <script src="https://kit.fontawesome.com/14ba32b5f3.js" crossorigin="anonymous"></script>
+
+    <!-- HISTORY TRANSACTION SCRIPT -->
     <script>
-      var btnMenu = document.getElementsByClassName("btn-menu");
-      var body = document.body;
-      for (var i = 0; i < btnMenu.length; i++) {
-        btnMenu[i].addEventListener("click", function () {
-          body.classList.toggle("menu-open");
-        });
+      loadHistory();
+
+      async function loadHistory() {
+        try {
+          const response = await fetch(
+            "http://localhost/manajemen-keuangan-kampus/server/api/get_transactions.php",
+          );
+          const result = await response.json();
+          const container = document.querySelector(".history-container");
+
+          if (result.status !== "success") {
+            container.innerHTML = `
+              <div class="flex flex-col justify-center items-center opacity-50 gap-6">
+                <i class="fa-solid fa-triangle-exclamation text-4xl"></i>
+                <h1 class="text-2xl font-semibold">${result.message}</h1>
+              </div>`;
+            return;
+          }
+
+          const data = result.data;
+
+          if (data.length === 0) {
+            container.innerHTML = `
+              <div class="flex flex-col justify-center items-center opacity-50 gap-6">
+                <i class="fa-solid fa-receipt text-4xl"></i>
+                <h1 class="text-2xl font-semibold">History laporan kosong</h1>
+              </div>`;
+            return;
+          }
+
+          container.innerHTML = `
+  <div class="w-full h-full overflow-y-auto p-4 sm:px-6 flex flex-col gap-3">
+    ${data
+      .map(
+        (item) => `
+        <div class="w-full bg-inner-card border border-card-border rounded-lg p-3 sm:p-4 flex justify-between items-center shadow-smooth text-xs sm:text-sm">
+          
+          <!-- LEFT SIDE -->
+          <div class="flex flex-col">
+            <p class="font-semibold text-sm sm:text-base">${item.category}</p>
+            <p class="opacity-80">${item.note || "-"}</p>
+            <p class="mt-1 font-semibold ${
+              item.type === "income" ? "text-income" : "text-expense"
+            }">
+              ${item.type === "income" ? "+" : "-"} Rp.${item.amount}
+            </p>
+          </div>
+
+          <!-- RIGHT SIDE -->
+          <div class="flex gap-3 sm:gap-4 text-lg">
+            <button class="text-yellow-400 hover:text-yellow-300" onclick="editTransaction(${item.id})">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+
+            <button class="text-red-400 hover:text-red-300" onclick="deleteTransaction(${item.id})">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `,
+      )
+      .join("")}
+  </div>`;
+        } catch (err) {
+          console.log(err);
+        }
+      }
+
+      async function deleteTransaction(id) {
+        if (!confirm("Yakin mau hapus transaksi ini?")) return;
+
+        const form = new FormData();
+        form.append("id", id);
+
+        const res = await fetch(
+          "http://localhost/manajemen-keuangan-kampus/server/api/delete_transaction.php",
+          {
+            method: "POST",
+            body: form,
+          },
+        );
+
+        const result = await res.json();
+        alert(result.message);
+        loadHistory();
+      }
+
+      function editTransaction(id) {
+        alert("Fitur edit belum tersedia!");
       }
     </script>
   </body>

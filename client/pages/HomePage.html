@@ -13,77 +13,77 @@
     />
   </head>
   <body class="bg-primary-bg text-primary-text font-poppins cursor-default">
-    <div class="flex">
-      <!-- sidebar -->
+    <!-- WRAPPER -->
+    <div class="flex flex-col sm:flex-row sm:h-screen">
+      <!-- SIDEBAR (DI BAWAH SAAT HP, DI KIRI SAAT DESKTOP) -->
       <aside
-        class="flex flex-col justify-start py-12 items-center w-24 h-screen border-r border-b border-white/20"
+        class="fixed bg-primary-bg bottom-0 left-0 z-50 w-full h-16 flex flex-row justify-center items-center gap-12 border-t border-white/20 sm:static sm:w-24 sm:h-screen sm:flex-col sm:justify-start sm:py-12 sm:border-r sm:border-t-0"
       >
-        <div class="flex flex-col gap-12">
-          <!-- home page -->
-          <a href="./HomePage.html">
-            <i
-              class="text-3xl fa-solid fa-house hover:text-primary-text/60 transition duration-300 ease-out"
-            ></i>
-          </a>
-          <!-- monthly report page -->
-          <a href="./MonthlyReport.html">
-            <i
-              class="text-3xl fa-solid fa-calendar hover:text-primary-text/60 transition duration-300 ease-out"
-            ></i>
-          </a>
-          <!-- analysist page -->
-          <a href="./ChartAnalysist.html">
-            <i
-              class="text-3xl fa-solid fa-chart-area hover:text-primary-text/60 transition duration-300 ease-out"
-            ></i>
-          </a>
-          <!-- modal | transaction -->
-          <button id="btnOpenModal">
-            <i
-              class="text-3xl fa-solid fa-plus hover:text-primary-text/60 transition duration-300 ease-out"
-            ></i>
-          </button>
-        </div>
+        <!-- ICONS -->
+        <a href="./HomePage.html">
+          <i class="text-3xl fa-solid fa-house hover:text-primary-text/60 transition"></i>
+        </a>
+
+        <a href="./MonthlyReport.html">
+          <i class="text-3xl fa-solid fa-calendar hover:text-primary-text/60 transition"></i>
+        </a>
+
+        <a href="./ChartAnalysist.html">
+          <i class="text-3xl fa-solid fa-chart-area hover:text-primary-text/60 transition"></i>
+        </a>
+
+        <!-- Plus button (TENGAH SAAT HP) -->
+        <button id="btnOpenModal">
+          <i class="text-3xl fa-solid fa-plus hover:text-primary-text/60 transition"></i>
+        </button>
       </aside>
 
-      <!-- main content -->
-      <main class="flex-1 flex flex-col py-18 px-12 m-auto gap-12 overflow-y-auto font-quicksand">
-        <h1 class="text-4xl font-bold font-poppins">Manajemen Keuangan</h1>
-        <!-- main card -->
+      <!-- MAIN CONTENT (DI ATAS SAAT HP, KANAN SAAT DESKTOP) -->
+      <main
+        class="flex-1 flex flex-col min-h-screen py-10 px-6 gap-8 overflow-y-auto order-1 sm:order-none"
+      >
+        <h1 class="text-xl sm:text-4xl font-bold font-poppins">Manajemen Keuangan</h1>
+
+        <!-- CARDS GRID -->
         <div
-          class="grid grid-cols-2 gap-6 m-auto w-full bg-card border border-card-border shadow-primary p-4 rounded-xl"
+          class="grid grid-cols-2 gap-4 sm:gap-6 w-full bg-card border border-card-border shadow-primary p-4 rounded-xl"
         >
-          <!-- income card -->
+          <!-- income -->
           <div
-            class="flex flex-col gap-6 px-12 py-8 bg-inner-card border-inner-card-border border rounded-lg shadow-smooth"
+            class="flex flex-col gap-3 sm:gap-4 px-4 sm:px-8 py-4 sm:py-6 bg-inner-card border-inner-card-border border rounded-lg shadow-smooth"
           >
-            <h1 class="font-semibold text-2xl">Pemasukan</h1>
-            <!-- fetch income from db -->
-            <div class="flex flex-col gap-8 ml-6">
-              <div class="font-bold text-5xl text-income">Rp.<span id="totalIncome">0</span></div>
-              <p class="font-medium text-md text-muted-text">Bulan ini</p>
+            <h1 class="font-semibold text-sm sm:text-lg">Pemasukan</h1>
+            <div class="flex flex-col gap-3 sm:gap-4 ml-2 sm:ml-4">
+              <div class="font-bold text-xl sm:text-3xl text-income">
+                Rp.<span id="totalIncome">0</span>
+              </div>
+              <p class="font-medium text-xs sm:text-sm text-muted-text">Bulan ini</p>
             </div>
           </div>
-          <!-- expense card -->
+
+          <!-- expense -->
           <div
-            class="flex flex-col gap-6 px-12 py-8 bg-inner-card border-inner-card-border border rounded-lg shadow-smooth"
+            class="flex flex-col gap-3 sm:gap-4 px-4 sm:px-8 py-4 sm:py-6 bg-inner-card border-inner-card-border border rounded-lg shadow-smooth"
           >
-            <h1 class="font-semibold text-2xl">Pengeluaran</h1>
-            <!-- fetch income from db -->
-            <div class="flex flex-col gap-8 ml-6">
-              <div class="font-bold text-5xl text-expense">Rp.<span id="totalExpense">0</span></div>
-              <p class="font-medium text-md text-muted-text">Bulan ini</p>
+            <h1 class="font-semibold text-sm sm:text-lg">Pengeluaran</h1>
+            <div class="flex flex-col gap-3 sm:gap-4 ml-2 sm:ml-4">
+              <div class="font-bold text-xl sm:text-3xl text-expense">
+                Rp.<span id="totalExpense">0</span>
+              </div>
+              <p class="font-medium text-xs sm:text-sm text-muted-text">Bulan ini</p>
             </div>
           </div>
-          <!-- balance card -->
+
+          <!-- balance (full width) -->
           <div
-            class="flex flex-col gap-6 px-12 py-8 bg-inner-card border-inner-card-border border rounded-lg shadow-smooth"
+            class="col-span-2 flex flex-col gap-3 sm:gap-4 px-4 sm:px-8 py-4 sm:py-6 bg-inner-card border-inner-card-border border rounded-lg shadow-smooth"
           >
-            <h1 class="font-semibold text-2xl">Saldo</h1>
-            <!-- fetch income from db -->
-            <div class="flex flex-col gap-8 ml-6" v>
-              <div class="font-bold text-5xl text-balance">Rp.<span id="balance">0</span></div>
-              <p class="font-medium text-md text-muted-text">Bulan ini</p>
+            <h1 class="font-semibold text-sm sm:text-lg">Saldo</h1>
+            <div class="flex flex-col gap-3 sm:gap-4 ml-2 sm:ml-4">
+              <div class="font-bold text-xl sm:text-3xl text-balance">
+                Rp.<span id="balance">0</span>
+              </div>
+              <p class="font-medium text-xs sm:text-sm text-muted-text">Bulan ini</p>
             </div>
           </div>
         </div>
@@ -142,7 +142,7 @@
       </div>
     </div>
 
-    <!-- font awesome script -->
+    <!-- fontawesome setup -->
     <script src="https://kit.fontawesome.com/14ba32b5f3.js" crossorigin="anonymous"></script>
 
     <!-- add transaction modal -->
@@ -196,7 +196,7 @@
             console.log(data);
 
             // checking error from db
-            if (!data.success) {
+            if (data.status !== "success") {
               alert("Gagal input transaksi: " + data.message);
               return;
             }
@@ -209,7 +209,7 @@
           })
           .catch((err) => {
             alert("Terjadi kesalahan saat mengirim data");
-            console.error(err);
+            console.error(err.message);
           });
       }
 
@@ -227,8 +227,8 @@
       // function reset input
       function resetInputs() {
         document.getElementById("amount").value = "";
-        document.getElementById("type").value = "";
-        document.getElementById("category").value = "";
+        document.getElementById("type").value = "income";
+        document.getElementById("category").value = "Gaji";
         document.getElementById("note").value = "";
       }
     </script>

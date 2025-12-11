@@ -1,7 +1,18 @@
 <?php
+header("Content-Type: application/json");
+
 include "../db.php";
 
-$result = $conn->query("SELECT * FROM transactions ORDER BY created_at DESC");
+$query = "SELECT * FROM transactions ORDER BY created_at DESC";
+$result = $conn->query($query);
+
+if (!$result) {
+  echo json_encode([
+    "status" => "error",
+    "message" => "Query Failed! Err: " . $conn->error,
+  ]);
+  exit();
+}
 
 $data = [];
 
@@ -9,5 +20,8 @@ while ($row = $result->fetch_assoc()) {
   $data[] = $row;
 }
 
-echo json_encode($data);
+echo json_encode([
+  "status" => "success",
+  "data" => $data,
+]);
 ?>
