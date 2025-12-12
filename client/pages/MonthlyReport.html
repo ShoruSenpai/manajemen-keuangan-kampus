@@ -8,58 +8,52 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
 
   <body class="bg-primary-bg text-primary-text cursor-default font-poppins">
-    <!-- WRAPPER -->
     <div class="flex flex-col sm:flex-row sm:h-screen">
-      <!-- SIDEBAR (BOTTOM DI HP, LEFT DI DESKTOP) -->
+      <!-- SIDEBAR -->
       <aside
         class="fixed bg-primary-bg bottom-0 left-0 z-50 w-full h-16 flex flex-row justify-center items-center gap-12 border-t border-white/20 sm:static sm:w-24 sm:h-screen sm:flex-col sm:justify-start sm:py-12 sm:border-r sm:border-t-0"
       >
         <a href="./HomePage.html">
-          <i class="text-3xl fa-solid fa-house hover:text-primary-text/60 transition"></i>
+          <i class="text-2xl sm:text-3xl fa-solid fa-house hover:text-primary-text/60"></i>
         </a>
 
         <a href="./MonthlyReport.html">
-          <i class="text-3xl fa-solid fa-calendar hover:text-primary-text/60 transition"></i>
+          <i class="text-2xl sm:text-3xl fa-solid fa-calendar hover:text-primary-text/60"></i>
         </a>
 
         <a href="./ChartAnalysist.html">
-          <i class="text-3xl fa-solid fa-chart-area hover:text-primary-text/60 transition"></i>
+          <i class="text-2xl sm:text-3xl fa-solid fa-chart-area hover:text-primary-text/60"></i>
         </a>
 
         <button id="btnOpenModal">
-          <i class="text-3xl fa-solid fa-plus hover:text-primary-text/60 transition"></i>
+          <i class="text-2xl sm:text-3xl fa-solid fa-plus hover:text-primary-text/60"></i>
         </button>
       </aside>
 
       <!-- MAIN CONTENT -->
       <main
-        class="flex-1 flex flex-col min-h-screen py-8 px-4 sm:px-6 gap-6 overflow-y-auto mb-24 order-1 sm:order-none"
+        class="flex-1 flex flex-col min-h-screen py-10 px-6 gap-8 overflow-y-auto mb-24 order-1 sm:order-none"
       >
         <h1 class="text-xl sm:text-3xl font-bold">Riwayat Transaksi</h1>
 
-        <!-- LIST CONTAINER -->
+        <!-- LIST -->
         <div
           id="historyList"
-          class="history-container flex flex-col gap-3 bg-card overflow-y-auto rounded-2xl py-2 shadow-primary border border-card-border"
+          class="history-container flex flex-col gap-4 bg-card border border-card-border shadow-primary rounded-xl p-4 sm:p-6"
         >
-          <!-- items from js -->
+          <!-- dari js -->
         </div>
       </main>
     </div>
 
-    <!-- FOOTER -->
-    <footer></footer>
-
-    <!-- ICON SETUP -->
     <script src="https://kit.fontawesome.com/14ba32b5f3.js" crossorigin="anonymous"></script>
 
-    <!-- HISTORY TRANSACTION SCRIPT -->
     <script>
       loadHistory();
 
@@ -73,9 +67,9 @@
 
           if (result.status !== "success") {
             container.innerHTML = `
-              <div class="flex flex-col justify-center items-center opacity-50 gap-6">
+              <div class="flex flex-col justify-center items-center opacity-50 gap-4 py-10">
                 <i class="fa-solid fa-triangle-exclamation text-4xl"></i>
-                <h1 class="text-2xl font-semibold">${result.message}</h1>
+                <h1 class="text-lg sm:text-xl font-semibold">${result.message}</h1>
               </div>`;
             return;
           }
@@ -84,46 +78,42 @@
 
           if (data.length === 0) {
             container.innerHTML = `
-              <div class="flex flex-col justify-center items-center opacity-50 gap-6">
+              <div class="flex flex-col justify-center items-center opacity-50 gap-4 py-10">
                 <i class="fa-solid fa-receipt text-4xl"></i>
-                <h1 class="text-2xl font-semibold">History laporan kosong</h1>
+                <h1 class="text-lg sm:text-xl font-semibold">History laporan kosong</h1>
               </div>`;
             return;
           }
 
           container.innerHTML = `
-  <div class="w-full h-full overflow-y-auto p-4 sm:px-6 flex flex-col gap-3">
-    ${data
-      .map(
-        (item) => `
-        <div class="w-full bg-inner-card border border-card-border rounded-lg p-3 sm:p-4 flex justify-between items-center shadow-smooth text-xs sm:text-sm">
-          
-          <!-- LEFT SIDE -->
-          <div class="flex flex-col">
-            <p class="font-semibold text-sm sm:text-base">${item.category}</p>
-            <p class="opacity-80">${item.note || "-"}</p>
-            <p class="mt-1 font-semibold ${
-              item.type === "income" ? "text-income" : "text-expense"
-            }">
-              ${item.type === "income" ? "+" : "-"} Rp.${item.amount}
-            </p>
-          </div>
+          <div class="flex flex-col gap-4">
+            ${data
+              .map(
+                (item) => `
+              <div class="w-full bg-inner-card border border-inner-card-border shadow-smooth rounded-lg p-4 flex justify-between items-center text-sm sm:text-base">
 
-          <!-- RIGHT SIDE -->
-          <div class="flex gap-3 sm:gap-4 text-lg">
-            <button class="text-yellow-400 hover:text-yellow-300" onclick="editTransaction(${item.id})">
-              <i class="fa-solid fa-pen"></i>
-            </button>
+                <div class="flex flex-col">
+                  <p class="font-semibold text-base sm:text-lg">${item.category}</p>
+                  <p class="opacity-80 text-xs sm:text-sm">${item.note || "-"}</p>
+                  <p class="mt-1 font-semibold ${
+                    item.type === "income" ? "text-income" : "text-expense"
+                  }">${item.type === "income" ? "+" : "-"} Rp.${item.amount}</p>
+                </div>
 
-            <button class="text-red-400 hover:text-red-300" onclick="deleteTransaction(${item.id})">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </div>
-        </div>
-      `,
-      )
-      .join("")}
-  </div>`;
+                <div class="flex gap-4 text-lg">
+                  <button class="text-yellow-400 hover:text-yellow-300" onclick="editTransaction(${item.id})">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+
+                  <button class="text-red-400 hover:text-red-300" onclick="deleteTransaction(${item.id})">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+
+              </div>`,
+              )
+              .join("")}
+          </div>`;
         } catch (err) {
           console.log(err);
         }
@@ -131,10 +121,8 @@
 
       async function deleteTransaction(id) {
         if (!confirm("Yakin mau hapus transaksi ini?")) return;
-
         const form = new FormData();
         form.append("id", id);
-
         const res = await fetch(
           "http://localhost/manajemen-keuangan-kampus/server/api/delete_transaction.php",
           {
